@@ -57,7 +57,7 @@ fs.mkdirSync(out, { recursive: true });
         await page.addScriptTag({ path: axePath });
         const audit = await page.evaluate(async () => {
           const result = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } });
-          return result.violations.map(v => ({ id: v.id, impact: v.impact, description: v.help, nodes: v.nodes.length }));
+          return result.violations.map(v => ({ id: v.id, impact: v.impact, description: v.help, nodes: v.nodes.map(n => ({ target: n.target, html: n.html, failureSummary: n.failureSummary })) }));
         });
         accessibility.push({ page: target.name, violations: audit });
       }
@@ -105,7 +105,8 @@ fs.mkdirSync(out, { recursive: true });
   const accessibilityViolations = accessibility.flatMap(item => item.violations.map(v => ({ page: item.page, ...v })));
   console.log('Axe accessibility page audits: ' + accessibility.length);
   console.log('Axe accessibility violations: ' + accessibilityViolations.length);
-  accessibilityViolations.forEach(v => console.error('A11Y ' + v.impact + ' ' + v.id + ' @ ' + v.page + ': ' + v.description + ' (' + v.nodes + ' nodes)'));
+  fs.writeFileSync(path.join(out, 'axe-accessibility.json'), JSON.stringify(accessibility, null, 2));
+  accessibilityViolations.forEach(v => console.error('A11Y ' + v.impact + ' ' + v.id + ' @ ' + v.page + ': ' + v.description + ' ' + JSON.stringify(v.nodes)));
   if (accessibilityViolations.some(v => v.impact === 'critical' || v.impact === 'serious')) failures.push('Axe reported serious/critical accessibility violations');
   if (failures.length) {
     console.error('VISUAL REVIEW FAILURES');
