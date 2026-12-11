@@ -76,6 +76,7 @@ for path in pages:
         fail(f"{rel}: HTML parse error: {exc}")
         continue
 
+    is_redirect_stub = re.fullmatch(r"(abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)/index\.html", rel)
     if parser.robots != ["noindex,follow"]:
         fail(f"{rel}: expected exactly one robots noindex,follow meta; found {parser.robots!r}")
     if not is_redirect_stub and parser.bases != ["/alrayan-pools-preview/"]:
@@ -83,7 +84,6 @@ for path in pages:
     if is_redirect_stub and parser.bases:
         fail(f"{rel}: redirect stub must keep relative target resolution; found base {parser.bases!r}")
 
-    is_redirect_stub = re.fullmatch(r"(abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)/index\.html", rel)
     if rel != "404.html" and not is_redirect_stub:
         if len(parser.titles) != 1 or not parser.titles[0]:
             fail(f"{rel}: expected exactly one non-empty title")
