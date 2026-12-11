@@ -2,6 +2,9 @@ name: Package and validate Al Rayan Pools website
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -13,17 +16,25 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
 
-      - name: Normalize image tags from approved client library
-        run: python3 scripts/optimize_client_images.py
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Check JavaScript syntax
         run: node --check script.js
+
+      - name: Run privacy-aware analytics regression tests
+        run: node --test tests/*.test.cjs
+
+      - name: Audit preview indexing, metadata and structured data
+        run: python3 scripts/audit_preview.py
 
       - name: Validate local links and image assets
         run: python3 scripts/validate_site.py
 
       - name: Build complete ZIP archive
-        run: zip -r AlRayan_Pools_UAE_Complete.zip . -x ".git/*"
+        run: zip -r AlRayan_Pools_UAE_Complete.zip . -x ".git/*" "visual-review/*"
 
       - name: Upload website ZIP
         uses: actions/upload-artifact@v4

@@ -9,39 +9,12 @@
       "description": "معلومات وخدمات إنشاء وتصميم وصيانة وتنظيف وإصلاح حمامات السباحة في الإمارات العربية المتحدة."
     },
     {
-      "@type": [
-        "LocalBusiness",
-        "HomeAndConstructionBusiness"
-      ],
-      "@id": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/#localbusiness",
-      "name": "الريان لإنشاء وصيانة حمامات السباحة",
-      "url": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/",
-      "description": "خدمات إنشاء وتصميم وصيانة وتنظيف وتجديد حمامات السباحة في الإمارات العربية المتحدة. تُراجع إمكانية الخدمة في المنطقة قبل تأكيد الزيارة.",
-      "areaServed": {
-        "@type": "Country",
-        "name": "الإمارات العربية المتحدة"
-      },
-      "parentOrganization": {
-        "@id": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/#organization"
-      },
-      "telephone": "+971568020563",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+971568020563",
-        "contactType": "customer service",
-        "availableLanguage": [
-          "Arabic",
-          "English"
-        ]
-      }
-    },
-    {
       "@type": "Service",
       "@id": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/#pool-services",
       "name": "خدمات إنشاء وصيانة حمامات السباحة",
       "serviceType": "إنشاء وتصميم وبناء وصيانة وتنظيف وتجديد حمامات السباحة، وفحص التسربات والمعدات ومعالجة المياه",
       "provider": {
-        "@id": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/#localbusiness"
+        "@id": "https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/#organization"
       },
       "areaServed": {
         "@type": "Country",

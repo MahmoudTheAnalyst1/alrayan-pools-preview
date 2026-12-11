@@ -8,4 +8,5 @@ Disallow: /templates/
 Disallow: /data/
 Disallow: /private/
 
-Sitemap: https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/sitemap.xml
+
+# This preview intentionally publishes no sitemap URLs while every HTML page is noindex.
