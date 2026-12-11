@@ -1,6 +1,6 @@
 /* بيانات التواصل المعتمدة من مالك الموقع */
 window.AL_RAYAN_CONFIG = {
-  domain: 'https://mahmoudtheanalyst1.github.io/alrayan-pools-mvp-ready/',
+  domain: 'https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/',
   phoneNumber: '+971568020563',
   whatsappNumber: '971568020563',
   gtmId: 'GTM-XXXXXXX',

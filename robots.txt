@@ -8,4 +8,4 @@ Disallow: /templates/
 Disallow: /data/
 Disallow: /private/
 
-Sitemap: https://mahmoudtheanalyst1.github.io/alrayan-pools-mvp-ready/sitemap.xml
+Sitemap: https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/sitemap.xml
