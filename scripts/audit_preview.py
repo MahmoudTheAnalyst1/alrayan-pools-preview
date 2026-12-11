@@ -16,6 +16,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.robots = []
+        self.bases = []
         self.titles = []
         self.h1 = 0
         self.canonicals = []
@@ -28,6 +29,8 @@ class Page(HTMLParser):
         self._title_text = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "base":
+            self.bases.append(a.get("href") or "")
         if tag == "meta" and (a.get("name") or "").lower() == "robots":
             self.robots.append((a.get("content") or "").lower().replace(" ", ""))
         if tag == "meta" and (a.get("name") or "").lower() == "description":
@@ -75,6 +78,8 @@ for path in pages:
 
     if parser.robots != ["noindex,follow"]:
         fail(f"{rel}: expected exactly one robots noindex,follow meta; found {parser.robots!r}")
+    if parser.bases != ["/alrayan-pools-preview/"]:
+        fail(f"{rel}: expected one static preview base URL; found {parser.bases!r}")
 
     is_redirect_stub = re.fullmatch(r"(abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)/index\.html", rel)
     if rel != "404.html" and not is_redirect_stub:

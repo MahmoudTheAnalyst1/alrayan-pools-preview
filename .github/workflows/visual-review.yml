@@ -32,9 +32,11 @@ jobs:
 
       - name: Serve the checked-out revision locally
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/alrayan-preview-server.log 2>&1 &
+          mkdir -p /tmp/alrayan-preview-root/alrayan-pools-preview
+          cp -a . /tmp/alrayan-preview-root/alrayan-pools-preview/
+          python3 -m http.server 4173 --directory /tmp/alrayan-preview-root --bind 127.0.0.1 > /tmp/alrayan-preview-server.log 2>&1 &
           for attempt in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+            if curl -fsS http://127.0.0.1:4173/alrayan-pools-preview/ >/dev/null; then
               echo "Local preview server is ready."
               exit 0
             fi
@@ -45,15 +47,15 @@ jobs:
 
       - name: Test all emirates at five responsive widths
         env:
-          BASE_URL: http://127.0.0.1:4173
+          BASE_URL: http://127.0.0.1:4173/alrayan-pools-preview
         run: node scripts/capture_visual_review.cjs
 
       - name: Run Lighthouse on homepage and a representative service page
         run: |
           CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
           mkdir -p visual-review
-          npx lighthouse http://127.0.0.1:4173/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-home.json
-          npx lighthouse http://127.0.0.1:4173/cities/dubai/pool-maintenance.html --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-dubai-service.json
+          npx lighthouse http://127.0.0.1:4173/alrayan-pools-preview/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-home.json
+          npx lighthouse http://127.0.0.1:4173/alrayan-pools-preview/cities/dubai/pool-maintenance.html --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-dubai-service.json
           node -e "for (const f of ['visual-review/lighthouse-home.json','visual-review/lighthouse-dubai-service.json']) { const r=require('./'+f); console.log(f, Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]))); }"
 
       - name: Upload desktop, mobile and audit reports
