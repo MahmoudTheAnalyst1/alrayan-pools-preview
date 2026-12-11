@@ -26,6 +26,8 @@ class AuditParser(HTMLParser):
         self.in_summary = False
         self.in_h1 = False
         self.in_p = False
+        self.in_article = False
+        self.details_depth = 0
         self.in_script = False
         self.script_type = ""
         self.script_parts = []
@@ -36,7 +38,10 @@ class AuditParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "details":
+        if tag == "article":
+            self.in_article = True
+        elif tag == "details":
+            self.details_depth += 1
             self.current = {"q": "", "a": ""}
             self.summary_parts, self.answer_parts = [], []
         elif tag == "summary" and self.current is not None:
@@ -44,7 +49,7 @@ class AuditParser(HTMLParser):
         elif tag == "h1":
             self.in_h1 = True
             self.h1 = []
-        elif tag == "p":
+        elif tag == "p" and self.in_article and self.details_depth == 0:
             self.in_p = True
             self.paragraph_parts = []
         elif tag == "script" and (attrs.get("type") or "").lower() == "application/ld+json":
@@ -68,11 +73,15 @@ class AuditParser(HTMLParser):
         if tag == "summary" and self.current is not None:
             self.in_summary = False
             self.current["q"] = clean(" ".join(self.summary_parts))
-        elif tag == "details" and self.current is not None:
-            self.current["a"] = clean(" ".join(self.answer_parts))
-            if self.current["q"] or self.current["a"]:
-                self.faqs.append(self.current)
-            self.current = None
+        elif tag == "details":
+            if self.current is not None:
+                self.current["a"] = clean(" ".join(self.answer_parts))
+                if self.current["q"] or self.current["a"]:
+                    self.faqs.append(self.current)
+                self.current = None
+            self.details_depth = max(0, self.details_depth - 1)
+        elif tag == "article":
+            self.in_article = False
         elif tag == "h1" and self.in_h1:
             self.in_h1 = False
             self.h1 = [clean(" ".join(self.h1))]
