@@ -103,7 +103,7 @@
 
 الموقع المستهدف:
 
-https://mahmoudtheanalyst1.github.io/alrayan-pools-mvp-ready/
+https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/
 
 بعد دمج التغييرات في `master`، يعيد GitHub Pages بناء النشر تلقائياً. يجب اختبار الروابط والهواتف والنماذج من الموقع المنشور بعد تحديث GitHub Pages.
 
