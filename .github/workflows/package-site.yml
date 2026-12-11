@@ -30,6 +30,9 @@ jobs:
       - name: Audit preview indexing, metadata and structured data
         run: python3 scripts/audit_preview.py
 
+      - name: Normalize approved client image references
+        run: python3 scripts/optimize_client_images.py
+
       - name: Validate local links and image assets
         run: python3 scripts/validate_site.py
 
