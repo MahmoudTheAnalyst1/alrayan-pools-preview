@@ -253,7 +253,7 @@ html{scroll-padding-top:92px}
 .lux-service-card p{color:#71818a;font-size:12px;line-height:2;margin:0 0 22px}
 .lux-service-card>a{display:inline-flex;align-items:center;gap:9px;color:#94723a;font-size:12px;font-weight:900}
 .lux-services-foot{display:flex;gap:13px;align-items:center;justify-content:center;margin-top:27px;padding:16px 18px;border:1px solid #e8dfc9;background:#fbf9f3;font-size:12px;flex-wrap:wrap}
-.lux-services-foot span{color:#87939a}
+.lux-services-foot span{color:#59636a}
 .lux-services-foot a,.lux-text-link{color:#8c6b34;font-weight:900}
 .lux-gallery-section{padding:82px 0 88px;background:linear-gradient(125deg,#061d32,#0a3554);color:#fff;position:relative;overflow:hidden}
 .lux-gallery-section:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;border:1px solid rgba(113,224,229,.12);top:-250px;left:-140px;box-shadow:0 0 0 45px rgba(113,224,229,.025),0 0 0 90px rgba(113,224,229,.02)}
