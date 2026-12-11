@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
+const axePath = require.resolve('axe-core/axe.min.js');
 
 const base = (process.env.BASE_URL || 'https://mahmoudtheanalyst1.github.io/alrayan-pools-preview').replace(/\/$/, '');
 const emirates = ['dubai', 'abu-dhabi', 'sharjah', 'ajman', 'ras-al-khaimah', 'fujairah', 'umm-al-quwain'];
@@ -19,6 +20,7 @@ fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const failures = [];
   const screenshots = [];
+  const accessibility = [];
   for (const target of pages) {
     for (const width of widths) {
       const height = width <= 390 ? 844 : width <= 768 ? 1024 : 1000;
@@ -51,6 +53,14 @@ fs.mkdirSync(out, { recursive: true });
         window.scrollTo(0, 0);
       });
       await page.waitForTimeout(350);
+      if (width === 390) {
+        await page.addScriptTag({ path: axePath });
+        const audit = await page.evaluate(async () => {
+          const result = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } });
+          return result.violations.map(v => ({ id: v.id, impact: v.impact, description: v.help, nodes: v.nodes.length }));
+        });
+        accessibility.push({ page: target.name, violations: audit });
+      }
       const layout = await page.evaluate(() => ({
         viewport: innerWidth,
         document: document.documentElement.scrollWidth,
@@ -92,6 +102,11 @@ fs.mkdirSync(out, { recursive: true });
   }
   await browser.close();
   console.log('Screenshots captured: ' + screenshots.length);
+  const accessibilityViolations = accessibility.flatMap(item => item.violations.map(v => ({ page: item.page, ...v })));
+  console.log('Axe accessibility page audits: ' + accessibility.length);
+  console.log('Axe accessibility violations: ' + accessibilityViolations.length);
+  accessibilityViolations.forEach(v => console.error('A11Y ' + v.impact + ' ' + v.id + ' @ ' + v.page + ': ' + v.description + ' (' + v.nodes + ' nodes)'));
+  if (accessibilityViolations.some(v => v.impact === 'critical' || v.impact === 'serious')) failures.push('Axe reported serious/critical accessibility violations');
   if (failures.length) {
     console.error('VISUAL REVIEW FAILURES');
     failures.forEach(item => console.error(' - ' + item));
