@@ -22,10 +22,13 @@ jobs:
       - name: Audit preview indexing and metadata
         run: python3 scripts/audit_preview.py
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright, axe-core and Lighthouse
         run: |
-          npm install --no-save playwright@1.58.2
+          npm install --no-save playwright@1.58.2 axe-core@4.11.0 lighthouse@12.8.2
           npx playwright install --with-deps chromium
+
+      - name: Audit FAQ parity and repeated service-page copy
+        run: python3 scripts/audit_content_faq.py
 
       - name: Serve the checked-out revision locally
         run: |
@@ -45,10 +48,18 @@ jobs:
           BASE_URL: http://127.0.0.1:4173
         run: node scripts/capture_visual_review.cjs
 
-      - name: Upload desktop and mobile screenshots
+      - name: Run Lighthouse on homepage and a representative service page
+        run: |
+          CHROME_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          mkdir -p visual-review
+          npx lighthouse http://127.0.0.1:4173/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-home.json
+          npx lighthouse http://127.0.0.1:4173/cities/dubai/pool-maintenance.html --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=visual-review/lighthouse-dubai-service.json
+          node -e "for (const f of ['visual-review/lighthouse-home.json','visual-review/lighthouse-dubai-service.json']) { const r=require('./'+f); console.log(f, Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score]))); }"
+
+      - name: Upload desktop, mobile and audit reports
         uses: actions/upload-artifact@v4
         with:
           name: alrayan-visual-review-screenshots
-          path: visual-review/*.png
+          path: visual-review/*
           if-no-files-found: error
           retention-days: 14
