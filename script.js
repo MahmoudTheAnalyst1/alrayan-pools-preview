@@ -1,6 +1,18 @@
 /* Al Rayan Pools — shared interactions and privacy-aware measurement */
 (() => {
   'use strict';
+  // Keep the temporary GitHub Pages preview out of search results.
+  // This condition intentionally does not affect the future production domain.
+  if (window.location.hostname === 'mahmoudtheanalyst1.github.io' &&
+      window.location.pathname.startsWith('/alrayan-pools-preview/')) {
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.name = 'robots';
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.content = 'noindex,follow';
+  }
 
   const CONFIG = window.AL_RAYAN_CONFIG || {};
   const CONSENT_KEY = 'alrayan_tracking_consent_v1';
