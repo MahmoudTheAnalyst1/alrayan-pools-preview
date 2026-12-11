@@ -26,6 +26,18 @@ fs.mkdirSync(out, { recursive: true });
       page.on('pageerror', error => failures.push(target.name + ' @ ' + width + 'px JS: ' + error.message));
       page.on('response', response => { if (response.status() >= 400) failures.push(target.name + ' @ ' + width + 'px HTTP ' + response.status() + ' ' + response.url()); });
       page.on('console', msg => { if (msg.type() === 'error' && !msg.text().includes('Failed to load resource')) failures.push(target.name + ' @ ' + width + 'px console: ' + msg.text()); });
+      // GitHub Pages project-base injection is intentionally host-specific. In the local
+      // CI server, put a root base tag before page scripts so nested emirate pages
+      // resolve shared CSS/JS/images exactly as they do at the project root.
+      await page.route('**/*', async route => {
+        if (route.request().resourceType() !== 'document') return route.continue();
+        const response = await route.fetch();
+        const headers = { ...response.headers() };
+        delete headers['content-length'];
+        let body = await response.text();
+        body = body.replace(/<head(\\s[^>]*)?>/i, match => match + '<base href="/">');
+        await route.fulfill({ response, headers, body });
+      });
       await page.addInitScript(() => localStorage.setItem('alrayan_tracking_consent_v1', 'rejected'));
       await page.goto(target.url, { waitUntil: 'networkidle', timeout: 60000 });
       await page.evaluate(async () => {
