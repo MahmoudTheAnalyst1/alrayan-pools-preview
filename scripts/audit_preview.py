@@ -78,8 +78,10 @@ for path in pages:
 
     if parser.robots != ["noindex,follow"]:
         fail(f"{rel}: expected exactly one robots noindex,follow meta; found {parser.robots!r}")
-    if parser.bases != ["/alrayan-pools-preview/"]:
+    if not is_redirect_stub and parser.bases != ["/alrayan-pools-preview/"]:
         fail(f"{rel}: expected one static preview base URL; found {parser.bases!r}")
+    if is_redirect_stub and parser.bases:
+        fail(f"{rel}: redirect stub must keep relative target resolution; found base {parser.bases!r}")
 
     is_redirect_stub = re.fullmatch(r"(abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)/index\.html", rel)
     if rel != "404.html" and not is_redirect_stub:
