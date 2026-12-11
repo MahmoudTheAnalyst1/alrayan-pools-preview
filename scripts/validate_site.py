@@ -5,7 +5,7 @@ import re
 import sys
 
 ROOT = Path(".").resolve()
-PROJECT_PREFIX = "/alrayan-pools-mvp-ready/"
+PROJECT_PREFIX = "/alrayan-pools-preview/"
 EXPECTED_ALT = {
     "images/client-library/hero/luxury-villa-pool.webp": "مسبح فيلا فاخر عند الغروب تحيط به أشجار النخيل",
     "images/client-library/hero/night-pool.webp": "مسبح مضاء ليلاً أمام فيلا فاخرة",
