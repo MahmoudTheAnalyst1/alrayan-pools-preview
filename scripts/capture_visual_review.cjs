@@ -24,7 +24,8 @@ fs.mkdirSync(out, { recursive: true });
       const height = width <= 390 ? 844 : width <= 768 ? 1024 : 1000;
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: width <= 390 ? 2 : 1 });
       page.on('pageerror', error => failures.push(target.name + ' @ ' + width + 'px JS: ' + error.message));
-      page.on('console', msg => { if (msg.type() === 'error') failures.push(target.name + ' @ ' + width + 'px console: ' + msg.text()); });
+      page.on('response', response => { if (response.status() >= 400) failures.push(target.name + ' @ ' + width + 'px HTTP ' + response.status() + ' ' + response.url()); });
+      page.on('console', msg => { if (msg.type() === 'error' && !msg.text().includes('Failed to load resource')) failures.push(target.name + ' @ ' + width + 'px console: ' + msg.text()); });
       await page.addInitScript(() => localStorage.setItem('alrayan_tracking_consent_v1', 'rejected'));
       await page.goto(target.url, { waitUntil: 'networkidle', timeout: 60000 });
       await page.evaluate(async () => {
