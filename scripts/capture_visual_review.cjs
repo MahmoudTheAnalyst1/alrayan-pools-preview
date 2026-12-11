@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const base = 'https://mahmoudtheanalyst1.github.io/alrayan-pools-mvp-ready';
+const base = 'https://mahmoudtheanalyst1.github.io/alrayan-pools-preview';
 const pages = [
   { name: 'home', url: base + '/' },
   { name: 'service', url: base + '/cities/dubai/pool-design.html' },
