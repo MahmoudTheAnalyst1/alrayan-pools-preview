@@ -32,7 +32,7 @@ for (const emirate of emirates) {
       missing.push(key);
       continue;
     }
-    const canonical = 'https://mahmoudtheanalyst1.github.io/alrayan-pools-mvp-ready/' + emirate.slug + '/' + service.slug + '/';
+    const canonical = 'https://mahmoudtheanalyst1.github.io/alrayan-pools-preview/' + emirate.slug + '/' + service.slug + '/';
     const title = service.name + ' في ' + emirate.name + ' | الريان';
     const description = ('تعرف على ' + service.name + ' في ' + emirate.name + '. ' + item.intro).slice(0, 158);
     const faqHtml = item.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('\n');
